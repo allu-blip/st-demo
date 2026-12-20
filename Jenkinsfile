@@ -18,7 +18,7 @@ pipeline {
         stage('2. Application Build & Test') {
             steps {
                 echo "Verifying Python syntax..."
-                bat "C:\ProgramData\Jenkins\.jenkins\workspace\Jenkins-Docker-CI\Jenkinsfile "
+                bat 'python -m py_compile app.py'
             }
         }
 
