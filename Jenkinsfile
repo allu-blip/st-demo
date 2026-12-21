@@ -23,24 +23,19 @@ pipeline {
         }
 
         stage('3. Build & Tag Docker Image') {
-            steps {
-                echo "Building Docker image..."
+    steps {
+        echo 'Building Docker image...'
+        bat '"C:\\Users\\indra\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker.exe" build -t localhost:5000/student-demo-app:%BUILD_NUMBER% -t localhost:5000/student-demo-app:latest .'
+    }
+}
 
-                bat "docker build -t ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER} -t ${REGISTRY}/${IMAGE_NAME}:latest ."
-            }
-        }
-
-        stage('4. Push Image to Registry') {
-            steps {
-                echo "Pushing versioned image..."
-
-                bat "docker push ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER}"
-
-                echo "Pushing latest image..."
-
-                bat "docker push ${REGISTRY}/${IMAGE_NAME}:latest"
-            }
-        }
+stage('4. Push Image to Registry') {
+    steps {
+        echo 'Pushing Docker image...'
+        bat '"C:\\Users\\indra\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker.exe" push localhost:5000/student-demo-app:%BUILD_NUMBER%'
+        bat '"C:\\Users\\indra\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker.exe" push localhost:5000/student-demo-app:latest'
+    }
+}
     }
 
     post {
