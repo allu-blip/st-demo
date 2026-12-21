@@ -15,6 +15,13 @@ pipeline {
             }
         }
 
+        stage('2. Application Build & Test') {
+            steps {
+                echo "Verifying Python syntax..."
+                bat 'python -m py_compile app.py'
+            }
+        }
+
         stage('3. Build & Tag Docker Image') {
             steps {
                 echo "Building Docker image..."
@@ -25,9 +32,12 @@ pipeline {
 
         stage('4. Push Image to Registry') {
             steps {
-                echo "Pushing versioned and latest tags to local registry..."
+                echo "Pushing versioned image..."
 
                 bat "docker push ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER}"
+
+                echo "Pushing latest image..."
+
                 bat "docker push ${REGISTRY}/${IMAGE_NAME}:latest"
             }
         }
@@ -35,7 +45,13 @@ pipeline {
 
     post {
         success {
-            echo "Pipeline succeeded! Image ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER} is available in the registry."
+            echo "Pipeline succeeded!"
+            echo "Image: ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER}"
+            echo "Image pushed successfully to local registry."
+        }
+
+        failure {
+            echo "Pipeline failed. Check the console output."
         }
     }
 }
